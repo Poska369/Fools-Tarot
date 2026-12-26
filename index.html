@@ -20,23 +20,18 @@ dl{display:grid;grid-template-columns:86px 1fr;gap:5px 10px;margin:0}dt{color:va
 </head>
 <body>
 <main>
-<style>#mx{position:relative;overflow:hidden;background:#010a03;border:1px solid #1f8f45;border-radius:12px;margin-bottom:16px;min-height:78vh;min-height:78svh;color:#b9ffc9;font:13px/1.5 ui-monospace,Menlo,monospace}#mx canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.45}#hud{position:relative;padding:12px;text-shadow:0 0 6px #00ff6680,0 0 3px #000}#hud h3{margin:12px 0 4px;font-size:12px;color:#3dff7a;border-bottom:1px dashed #1f8f45}#hud .t{text-align:center;color:#3dff7a;font-weight:700}#hud pre{margin:0;text-align:center;font:inherit;color:#3dff7a}#hud p{margin:0;display:grid;grid-template-columns:9ch 1fr;background:#010a03b0}</style>
-<div id="mx"><canvas id="rain" aria-hidden="true"></canvas><div id="hud"></div></div>
+<style>#hud{border:1px solid var(--gold);border-radius:16px;padding:16px 12px;margin-bottom:16px;text-align:center;background:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 82% 9%,#fff,transparent),radial-gradient(1.5px 1.5px at 68% 27%,#ffd24a,transparent),radial-gradient(1px 1px at 27% 8%,#cfd0ff,transparent),radial-gradient(1px 1px at 93% 34%,#fff,transparent),radial-gradient(1px 1px at 6% 42%,#cfd0ff,transparent),linear-gradient(#0d0d2b,#27275a)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.tiles div{background:#ffffff0d;border:1px solid var(--line);border-radius:10px;padding:7px;min-width:0}.tiles small{display:block;color:var(--dim)}.tiles b{font-weight:600}.tiles .wide{grid-column:1/-1}
+.bar{display:block;height:5px;background:var(--line);border-radius:3px;margin:3px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+#howbtn{width:100%;margin-top:14px;height:46px;background:var(--panel);color:var(--gold);border:1px solid var(--gold);border-radius:10px;font:inherit}dialog{background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:14px;width:min(440px,92vw);max-height:82vh;overflow:auto;padding:14px}dialog::backdrop{background:#000a}dialog table{border-collapse:collapse;width:100%}dialog th,dialog td{border-top:1px solid var(--line);padding:8px 4px;text-align:left;vertical-align:top}dialog th{color:var(--gold);width:84px}dialog button{width:100%;height:42px;margin-top:10px;background:var(--gold);color:#151530;border:0;border-radius:8px;font:inherit;font-weight:600}</style>
+<div id="hud"></div>
 <style>header{text-align:center}header h1{font-size:30px}nav{display:flex;gap:6px;margin-top:10px}nav button,nav input{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;height:40px;font:inherit}nav button{padding:0 14px}nav input{flex:1;min-width:0;text-align:center}:focus-visible{outline:2px solid var(--gold)}
 .hero{text-align:center;border-color:var(--gold)}.big{font-size:32px;line-height:1.1;margin:4px 0}.wheel{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;margin:10px 0 4px}.wheel i{height:8px;background:var(--line);border-radius:2px;overflow:hidden}.wheel b{display:block;height:100%;background:var(--gold)}</style>
 <header><h1>Fool's Tarot Calendar</h1><div class="dim" id="clock"></div>
 <nav><button id="prev" aria-label="Previous day">‹</button><input type="date" id="pick" min="2025-04-01" max="2200-12-31" aria-label="Date"><button id="next" aria-label="Next day">›</button><button id="today">Today</button></nav></header>
 <div id="out"></div>
-<section id="how"><h2>How the calendar works</h2>
-<p>The calendar began on 1 April 2025, April Fools' Day. Its days are the same as ordinary (Gregorian) days, counted in a new way.</p>
-<p><b>Reading a date.</b> "Day 18 of Wheel of Fortune" means the 18th day of the month named after that card. The Wheel is card X. Counting The Fool (0) it is the 11th Major card, but it names the 10th month.</p>
-<p><b>Year.</b> 13 months of 28 days (364 days), then 1 Fool's Day, or 2 when the year includes 29 February. Fool's Days are card 0: they have no month or week.</p>
-<p><b>Months.</b> The Major cards I to XIII: The Magician, The High Priestess, The Empress, The Emperor, The Hierophant, The Lovers, The Chariot, Strength, The Hermit, Wheel of Fortune, Justice, The Hanged Man, Death.</p>
-<p><b>Weeks.</b> 52 weeks, one Minor card each: Wands, Cups, Swords, then Pentacles. Each suit runs Ace to Ten, Page, Queen, King.</p>
-<p><b>Knights.</b> The 4 Knights are extra cards: Wands (fire) at the spring equinox, Cups (water) at the summer solstice, Swords (air) at the autumn equinox, Pentacles (earth) at the winter solstice.</p>
-<p><b>Year card and constellation.</b> Each year has a Major card (22 in turn, year 1 is The Fool) and one of the 88 constellations (year 1 is Ursa Major). Both start over together every 88 years.</p>
-<p><b>Card of the day.</b> A draw fixed by the date, so everyone sees the same card. It can be any of the 78, upright or reversed.</p>
-<p><b>Numbers and syncs.</b> Date, day and time numbers add up digits until 22 or less, then show that Major card (22 is The Fool). Golden marks Fibonacci day counts, Spiral every 7th day since the start, and Echo the day 28 days ahead.</p></section>
+<button id="howbtn" type="button">How the calendar works</button>
+<dialog id="how" aria-label="How the calendar works"><h2>How the calendar works</h2><table><tr><th>Start</th><td>1 April 2025. The days are ordinary Gregorian days, counted in a new way.</td></tr><tr><th>Date</th><td>“Day 18 of Wheel of Fortune” is the 18th day of the month named after that card. The Wheel is card X and names the 10th month.</td></tr><tr><th>Year</th><td>13 months of 28 days, then 1 Fool's Day, or 2 when the year includes 29 February. Fool's Days are card 0, outside months and weeks.</td></tr><tr><th>Months</th><td>Major cards I to XIII: Magician, High Priestess, Empress, Emperor, Hierophant, Lovers, Chariot, Strength, Hermit, Wheel of Fortune, Justice, Hanged Man, Death.</td></tr><tr><th>Weeks</th><td>52 Minor cards: Wands, Cups, Swords, Pentacles. Each runs Ace to Ten, Page, Queen, King.</td></tr><tr><th>Knights</th><td>Wands at the spring equinox, Cups at the summer solstice, Swords at the autumn equinox, Pentacles at the winter solstice.</td></tr><tr><th>Cycles</th><td>Year cards go from The Fool (year 1) to The World (year 22), then repeat. Constellations run 88 years from Ursa Major.</td></tr><tr><th>Daily card</th><td>A draw fixed by the date, the same for everyone. Upright or reversed.</td></tr><tr><th>Numbers</th><td>Digits are added until 22 or less and shown as a Major card (22 is The Fool).</td></tr><tr><th>Syncs</th><td>Golden: Fibonacci day counts. Spiral: every 7th day. Echo: 28 days ahead.</td></tr><tr><th>Percent</th><td>How much of each calendar's own year has passed, counting today.</td></tr></table><form method="dialog"><button>Close</button></form></dialog>
 <p class="dim">Calculated on your device. The daily card is the same for everyone on the same date. Hebrew days begin at sunset the evening before.</p>
 </main>
 <script>
@@ -67,8 +62,8 @@ function moon(t){const T=(t/DAY+2440587.5-2451545)/36525,D=297.8501921+445267.11
 const i=180-D-6.289*sin(Mm)+2.1*sin(Ms)-1.274*sin(2*D-Mm)-.658*sin(2*D)-.214*sin(2*Mm)-.11*sin(D),k=(1+cos(i))/2,a=((D%360)+360)%360;
 const n=Math.round(a/45)%8;return{lit:Math.round(k*100),name:["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"][n],icon:"🌑🌒🌓🌔🌕🌖🌗🌘".match(/./gu)[n]}}
 function julian(t){const c=Math.floor(t/DAY+2440588)+32082,d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);return U(d-4800+Math.floor(m/10),m+3-12*Math.floor(m/10),e-Math.floor((153*m+2)/5)+1)}
-function ethiopian(t){const x=Math.floor(t/DAY+2440588)-1724221,r=x%1461,n=r%365+365*Math.floor(r/1460),y=4*Math.floor(x/1461)+Math.floor(r/365)-Math.floor(r/1460)+1;return`${n%30+1} ${"Meskerem,Tikimt,Hidar,Tahsas,Tir,Yekatit,Megabit,Miyazya,Ginbot,Sene,Hamle,Nehase,Pagume".split(",")[Math.floor(n/30)]} ${y}`}
-function parts(cal,t,month){try{const o={};new Intl.DateTimeFormat("en-u-ca-"+cal,{day:"numeric",month,year:"numeric",timeZone:"UTC"}).formatToParts(t).forEach(p=>o[p.type]=p.value);return o}catch(e){return{}}}
+function ethiopian(t){const x=Math.floor(t/DAY+2440588)-1723856,r=x%1461,n=r%365+365*Math.floor(r/1460),y=4*Math.floor(x/1461)+Math.floor(r/365)-Math.floor(r/1460);return`${n%30+1} ${"Meskerem,Tikimt,Hidar,Tahsas,Tir,Yekatit,Megabit,Miyazya,Ginbot,Sene,Hamle,Nehase,Pagume".split(",")[Math.floor(n/30)]} ${y}`}
+const FM={};function parts(cal,t,month){try{const o={};(FM[cal]||(FM[cal]=new Intl.DateTimeFormat("en-u-ca-"+cal,{day:"numeric",month,year:"numeric",timeZone:"UTC"}))).formatToParts(t).forEach(p=>o[p.type]=p.value);return o}catch(e){return{}}}
 function hebrew(t){const p=parts("hebrew",t,"long"),m=p.month,d=+p.day;const fixed={"Tishri 1":"Rosh Hashanah","Tishri 2":"Rosh Hashanah","Tishri 10":"Yom Kippur","Tishri 15":"Sukkot","Tishri 22":"Shmini Atzeret","Shevat 15":"Tu BiShvat","Adar 14":"Purim","Adar II 14":"Purim","Nisan 15":"Passover","Iyar 18":"Lag BaOmer","Sivan 6":"Shavuot","Av 9":"Tisha B'Av","Av 15":"Tu B'Av"};
 let f=fixed[m+" "+d]||"";for(let i=0;i<8;i++){const q=parts("hebrew",t-i*DAY,"long");if(q.month==="Kislev"&&+q.day===25)f="Hanukkah, day "+(i+1)}
 if(!f&&(d===30||(d===1&&m!=="Tishri")))f="Rosh Chodesh";return m?`${d} ${m} ${p.year}`+(f?" · "+f:""):"not supported on this device"}
@@ -127,38 +122,42 @@ const ELEM={earth:"Earth is the body and matter: patience, work and what lasts."
 function signAt(t){const d=new Date(t),m=d.getUTCMonth()+1,cut=[20,19,21,20,21,21,23,23,23,23,22,22];return(d.getUTCDate()>=cut[m-1]?m:m+11)%12}
 function astro(t){const i=signAt(t),a=SIGNS[i],b=SIGNS[(i+6)%12],one=(h,x)=>`<p><b>${h}: ${x[0]} ${x[1]}</b><br><span class="dim">${x[2]} · ${x[3]}</span><br>${x[4][0].toUpperCase()+x[4].slice(1)}. ${ELEM[x[2]]}</p>`;return sec("Zodiac and elements",one("Now",a)+one("Opposite",b)+`<p>${AXES[i%6]}</p>`)}
 function usTime(now){return new Date(now-6*36e5).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Brussels"})}
-function hud(t,now){const f=fool(t),c=daily(t),e=egypt(t),m=moon(t),d=new Date(t),i=signAt(t),a=SIGNS[i],b=SIGNS[(i+6)%12],k=knights(t)[0],r=(x,y)=>`<p><span>${x}</span><span>${y}</span></p>`;
-return`<div class="t">▓▒░ FOOL'S TAROT ░▒▓</div><div class="t">${fmt(t,{weekday:"short"})}</div><pre>${f.extra?"[ 0 · FOOL'S DAY ]":`[ DAY ${f.md} · ${MAJ[f.mi+1].toUpperCase()} (${ROM[f.mi+1]}) ]`}</pre>
-<h3>&gt; FOOL</h3>${r("year",`${f.year} · ${MAJ[(f.year-1)%22]} · ${CONS[(f.year-1)%88]}`)}${r("day",`${f.cycle}/${f.len} · total ${f.total}`)}${r("week",f.extra?"none":`${f.wk} · ${f.card}`)}
-<h3>&gt; DRAW</h3>${r("card",c.c.n+(c.rev?" ⟲":""))}${r("means",c.rev?c.c.r:c.c.u)}${r("knight",`${k.c.slice(10)} · ${k.t===t?"TODAY":fmt(k.t,{year:undefined})}`)}
-<h3>&gt; SKY</h3>${r("sign",`${a[0]} ${a[1]} · ${a[2]}`)}${r("opposite",`${b[0]} ${b[1]} · ${b[2]}`)}${r("moon",`${m.name} ${m.lit}%`)}${r("full",fmt(fullMoons(t)[0]))}
-<h3>&gt; TIME</h3>${r("greg",fmt(t))}${r("julian",fmt(julian(t)))}${r("ethiop",ethiopian(t))}${r("hebrew",hebrew(t).split(" · ")[0])}${r("chinese",chinese(t))}${r("egypt",e.date.split(" (")[0]+" · "+e.god)}
-${now?r("clock",`BE ${now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Brussels"})} · US ${usTime(now)}`):""}`}
+const YC={};
+function span(t,fn){let a=t,b=t+DAY;while(!fn(a)&&t-a<400*DAY)a-=DAY;while(!fn(b)&&b-t<400*DAY)b+=DAY;return[Math.round((t-a)/DAY)+1,Math.round((b-a)/DAY)]}
+function years(t){if(YC[t])return YC[t];const f=fool(t),d=new Date(t),y=d.getUTCFullYear(),j=new Date(julian(t)),jy=j.getUTCFullYear(),jm=j.getUTCMonth(),
+jd=[0,31,59,90,120,151,181,212,243,273,304,334][jm]+j.getUTCDate()+(jm>1&&jy%4===0?1:0),
+x=Math.floor(t/DAY+2440588)-1723856,r=x%1461,ey=4*Math.floor(x/1461)+Math.floor(r/365)-Math.floor(r/1460),en=r%365+365*Math.floor(r/1460),eg=egypt(t).n;
+return YC[t]={fool:[f.cycle,f.len],greg:[Math.round((t-U(y,1,1))/DAY)+1,Math.round((U(y+1,1,1)-U(y,1,1))/DAY)],jul:[jd,jy%4?365:366],eth:[en+1,ey%4===3?366:365],
+heb:span(t,u=>{const p=parts("hebrew",u,"long");return p.month==="Tishri"&&+p.day===1}),chi:span(t,u=>{const p=parts("chinese",u,"numeric");return p.month==="1"&&+p.day===1}),egy:[((eg%365)+365)%365+1,365]}}
+const pc=([a,b])=>(a/b*100).toFixed(1)+"%",prog=x=>`<span class="bar"><i style="width:${x[0]/x[1]*100}%"></i></span><span class="dim">day ${x[0]} of ${x[1]} · ${pc(x)}</span>`;
+function sun(t){const n=Math.round(t/DAY+2440587.5-2451545),J=n-4.35/360,M=(357.5291+.98560028*J)%360,L=(M+1.9148*sin(M)+.02*sin(2*M)+282.9372)%360,tr=2451545+J+.0053*sin(M)-.0069*sin(2*L),de=Math.asin(sin(L)*sin(23.4397)),la=50.85*Math.PI/180,w=Math.acos((sin(-.833)-Math.sin(la)*Math.sin(de))/(Math.cos(la)*Math.cos(de)))/(2*Math.PI),
+h=j=>new Date((j-2440587.5)*DAY).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Brussels"}),mins=Math.round(w*2880);return`${h(tr-w)} to ${h(tr+w)} · ${Math.floor(mins/60)} h ${mins%60} min`}
+function newMoon(t){let k=Math.floor((t/DAY+2440587.5-2451550.1)/29.530588861)-1;while(fullMoon(k)<t)k++;return fullMoon(k)}
+function ahead(t){const f=fool(t),sy=2024+f.year,d=n=>Math.round((n-t)/DAY),left=x=>x===0?"today":x===1?"tomorrow":`in ${x} days`,ms=f.extra||f.mi===12?null:U(sy,4,1)+(f.mi+1)*28*DAY,fd=U(sy,4,1)+364*DAY,ny=U(sy+1,4,1);
+return[["Next month",ms?`${MAJ[f.mi+2]}, ${left(d(ms))}`:`New year, ${left(d(ny))}`],["Fool's Day",f.extra?"today":`${fmt(fd)}, ${left(d(fd))}`],["New year",`Year ${f.year+1}, ${left(d(ny))}`]]}
+function hud(t,now){const f=fool(t),c=daily(t),m=moon(t),a=SIGNS[signAt(t)],b=SIGNS[(signAt(t)+6)%12],k=knights(t)[0],Y=years(t),tile=(l,v,w)=>`<div${w?' class="wide"':""}><small>${l}</small><b>${v}</b></div>`,
+wheel=Array.from({length:13},(_,i)=>`<i><b style="width:${Math.max(0,Math.min(1,(f.cycle-i*28)/28))*100}%"></b></i>`).join("");
+return`<div class="dim">${fmt(t,{weekday:"long",month:"long"})}</div><div class="big">${f.extra?"Fool's Day (0)":`Day ${f.md} of ${MAJ[f.mi+1]}`}</div><div class="dim">${f.extra?"Outside months and weeks":`Month ${f.mi+1} of 13 (card ${ROM[f.mi+1]}) · week ${f.wk}, day ${f.wd}`}</div><div class="wheel">${wheel}</div><div>Year ${f.year} is <b>${pc(Y.fool)}</b> done</div>
+<div class="tiles">${tile("Card of the day",c.c.n+(c.rev?" (reversed)":"")+`<br><span class="dim">${c.rev?c.c.r:c.c.u}</span>`,1)}${tile("Week card",f.extra?"The Fool":f.card)}${tile("Year card",MAJ[(f.year-1)%22])}${tile("Sign",`${a[0]} ${a[1]} · ${a[2]}`)}${tile("Opposite",`${b[0]} ${b[1]} · ${b[2]}`)}${tile("Moon",`${m.icon} ${m.lit}% lit`)}${tile("Next knight",`${k.c.slice(10)}, ${k.t===t?"today":fmt(k.t,{year:undefined})}`)}${tile("Constellation",CONS[(f.year-1)%88])}${tile("Gregorian year",pc(Y.greg))}</div>
+${now?`<p class="dim">Belgium ${now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Brussels"})} · US ${usTime(now)}</p>`:""}`}
 function view(t,now){const d=new Date(t),y=d.getUTCFullYear(),mo=d.getUTCMonth()+1,dd=d.getUTCDate(),f=fool(t),c=daily(t),e=egypt(t),m=moon(t),kn=knights(t),today=kn[0].t===t?kn[0]:null,next=today?kn[1]:kn[0],short=x=>fmt(x,{year:undefined});
 const at=n=>U(2025,4,1)+(n-1)*DAY,fib=[1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765,10946,17711,28657,46368,75025],nf=fib.find(x=>x>=f.total),sp=Math.ceil(f.total/7)*7;
 const wheel=Array.from({length:13},(_,i)=>`<i><b style="width:${Math.max(0,Math.min(1,(f.cycle-i*28)/28))*100}%"></b></i>`).join("");
 const doy=Math.round((t-U(y,1,1))/DAY)+1,diy=Math.round((U(y+1,1,1)-U(y,1,1))/DAY),j=julian(t);
-return `<section class="hero"><div class="dim">${fmt(t,{weekday:"long",month:"long"})}</div>`+
-(f.extra?`<div class="big">Fool's Day (0)</div><div>Outside the months and weeks</div>`:`<div class="big">Day ${f.md} of ${MAJ[f.mi+1]}</div><div>Month ${f.mi+1} of 13 (card ${ROM[f.mi+1]}) · week ${f.wk}, day ${f.wd}</div>`)+
-`<div class="wheel">${wheel}</div><div class="dim">Year ${f.year} · ${major((f.year-1)%22)} · ${CONS[(f.year-1)%88]}<br>Day ${f.cycle} of ${f.len} · day ${f.total} since the start</div></section>`+
-(today?sec("Solstice card today",`<div class="big">${today.c}</div>Adds ${today.el} to the ${today.s}.`):"")+
+return (today?sec("Solstice card today",`<div class="big">${today.c}</div>Adds ${today.el} to the ${today.s}.`):"")+
 `<section>${card("Card of the day",c.c.n,c.rev)}</section><section>${card("Card of the week",f.extra?"The Fool":f.card)}</section>`+
 (f.extra?"":`<section>${card("Card of the month",MAJ[f.mi+1])}</section>`)+astro(t)+
 sec("Numbers and syncs",row([["Next knight",`${next.c}<br><span class="dim">${next.s}, ${fmt(next.t)} (${Math.round((next.t-t)/DAY)} days)</span>`],["Date number",major(reduce(mo+dd+y))],["Day number",major(reduce(f.total))],...(now?[["Time number",major(reduce(now.getHours()+now.getMinutes()))]]:[]),["Golden",nf===f.total?"Golden Echo today":`${fmt(at(nf))} (day ${nf})`],["Spiral",sp===f.total?"Spiral Seed today":`${short(at(sp))} (day ${sp})`],["Echo",`${short(at(f.total+28))} (day ${f.total+28})`]]))+
 sec("Sky",row([["Moon",`${m.icon} ${m.name}, ${m.lit}% lit`],["Full moon",fmt(fullMoons(t)[0])],...events(t).map(([x,n])=>[short(x),n])])+`<p class="dim">${OMENS[((e.n%13)+13)%13]}</p>`)+
-sec("Other calendars",row([["Gregorian",`${fmt(t)}<br><span class="dim">day ${doy}, ${diy-doy} left</span>`],["Julian",fmt(j)],["Ethiopian",ethiopian(t)],["Hebrew",hebrew(t)],["Chinese",chinese(t)],["Egyptian",e.date],["Festival",e.feast],["Deity",e.god]]))}
+sec("Ahead",row([...ahead(t),["New moon",fmt(newMoon(t))],["Sun (Brussels)",sun(t)]]))+
+sec("Other calendars",(()=>{const Y=years(t),w=(v,p)=>v+"<br>"+prog(p);return row([["Fool",w(`Year ${f.year}`,Y.fool)],["Gregorian",w(fmt(t),Y.greg)],["Julian",w(fmt(j),Y.jul)],["Ethiopian",w(ethiopian(t),Y.eth)],["Hebrew",w(hebrew(t),Y.heb)],["Chinese",w(chinese(t),Y.chi)],["Egyptian",w(e.date,Y.egy)],["Festival",e.feast],["Deity",e.god]])})())}
 if(typeof document!=="undefined"){const $=i=>document.getElementById(i),iso=t=>new Date(t).toISOString().slice(0,10);let chosen=null;
 const draw=()=>{const now=new Date(),td=localDay(now),t=chosen??td;$("pick").value=iso(t);$("hud").innerHTML=hud(t,chosen===null?now:null);$("out").innerHTML=view(t,chosen===null?now:null);
 const h=z=>now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:z});$("clock").textContent=`Belgium ${h("Europe/Brussels")} · UTC ${h("UTC")} · US ${usTime(now)}`};
 const go=t=>{const x=Math.max(U(2025,4,1),Math.min(U(2200,12,31),t));chosen=x===localDay(new Date())?null:x;draw()};
-$("prev").onclick=()=>go((chosen??localDay(new Date()))-DAY);$("next").onclick=()=>go((chosen??localDay(new Date()))+DAY);$("today").onclick=()=>{chosen=null;draw()};
+$("prev").onclick=()=>go((chosen??localDay(new Date()))-DAY);$("next").onclick=()=>go((chosen??localDay(new Date()))+DAY);$("howbtn").onclick=()=>$("how").showModal();$("today").onclick=()=>{chosen=null;draw()};
 $("pick").onchange=e=>{const a=e.target.value.split("-").map(Number);if(a[0]>=2025)go(U(...a))};draw();setInterval(draw,30000);document.addEventListener("visibilitychange",draw)}
 </script>
-<script>
-(()=>{const c=document.getElementById("rain"),x=c.getContext("2d"),G="ｱｲｳｴｵｶｷｸｹｺｻｼｽ0123456789♈♉♊♋♌♍♎♏♐♑♒♓",S=14;let y=[],w=0;
-function step(){if(c.clientWidth!==w||c.height!==c.clientHeight){w=c.width=c.clientWidth;c.height=c.clientHeight;y=Array.from({length:Math.ceil(w/S)},()=>Math.random()*c.height/S|0)}
-x.fillStyle="rgba(1,10,3,.14)";x.fillRect(0,0,c.width,c.height);x.font=S+"px monospace";x.fillStyle="#2bff6a";y.forEach((v,i)=>{x.fillText(G[Math.random()*G.length|0]+"\uFE0E",i*S,v*S);y[i]=v*S>c.height&&Math.random()>.96?0:v+1})}
-if(matchMedia("(prefers-reduced-motion: reduce)").matches)for(let i=0;i<60;i++)step();else setInterval(()=>{if(!document.hidden)step()},80)})();
-</script>
+
 </body>
 </html>
