@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fool's Tarot Calendar</title>
+<meta name="claude:search" content="A daily tarot calendar with 13 months of 28 days plus Fool's Days, starting 1 April 2025. Shows the card of the day, week and solstice cards, moon, sky events and other calendars. Dark blue and gold, made for phones.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#151530;--panel:#1f1f42;--ink:#e9e7fb;--dim:#a9a6cf;--gold:#ffd24a;--line:#37366a;--disp:'Cormorant Garamond',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:16px 16px 40px}
+h1,h2,.big{font-family:var(--disp);color:var(--gold);margin:0}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+h2{font-size:21px;margin-bottom:6px}
+dl{display:grid;grid-template-columns:86px 1fr;gap:5px 10px;margin:0}dt{color:var(--dim)}dd{margin:0;min-width:0;font-variant-numeric:tabular-nums}
+.dim{color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<style>#mx{position:relative;overflow:hidden;background:#010a03;border:1px solid #1f8f45;border-radius:12px;margin-bottom:16px;min-height:78vh;min-height:78svh;color:#b9ffc9;font:13px/1.5 ui-monospace,Menlo,monospace}#mx canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.45}#hud{position:relative;padding:12px;text-shadow:0 0 6px #00ff6680,0 0 3px #000}#hud h3{margin:12px 0 4px;font-size:12px;color:#3dff7a;border-bottom:1px dashed #1f8f45}#hud .t{text-align:center;color:#3dff7a;font-weight:700}#hud pre{margin:0;text-align:center;font:inherit;color:#3dff7a}#hud p{margin:0;display:grid;grid-template-columns:9ch 1fr;background:#010a03b0}</style>
+<div id="mx"><canvas id="rain" aria-hidden="true"></canvas><div id="hud"></div></div>
+<style>header{text-align:center}header h1{font-size:30px}nav{display:flex;gap:6px;margin-top:10px}nav button,nav input{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;height:40px;font:inherit}nav button{padding:0 14px}nav input{flex:1;min-width:0;text-align:center}:focus-visible{outline:2px solid var(--gold)}
+.hero{text-align:center;border-color:var(--gold)}.big{font-size:32px;line-height:1.1;margin:4px 0}.wheel{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;margin:10px 0 4px}.wheel i{height:8px;background:var(--line);border-radius:2px;overflow:hidden}.wheel b{display:block;height:100%;background:var(--gold)}</style>
+<header><h1>Fool's Tarot Calendar</h1><div class="dim" id="clock"></div>
+<nav><button id="prev" aria-label="Previous day">‹</button><input type="date" id="pick" min="2025-04-01" max="2200-12-31" aria-label="Date"><button id="next" aria-label="Next day">›</button><button id="today">Today</button></nav></header>
+<div id="out"></div>
+<section id="how"><h2>How the calendar works</h2>
+<p>The calendar began on 1 April 2025, April Fools' Day. Its days are the same as ordinary (Gregorian) days, counted in a new way.</p>
+<p><b>Reading a date.</b> "Day 18 of Wheel of Fortune" means the 18th day of the month named after that card. The Wheel is card X. Counting The Fool (0) it is the 11th Major card, but it names the 10th month.</p>
+<p><b>Year.</b> 13 months of 28 days (364 days), then 1 Fool's Day, or 2 when the year includes 29 February. Fool's Days are card 0: they have no month or week.</p>
+<p><b>Months.</b> The Major cards I to XIII: The Magician, The High Priestess, The Empress, The Emperor, The Hierophant, The Lovers, The Chariot, Strength, The Hermit, Wheel of Fortune, Justice, The Hanged Man, Death.</p>
+<p><b>Weeks.</b> 52 weeks, one Minor card each: Wands, Cups, Swords, then Pentacles. Each suit runs Ace to Ten, Page, Queen, King.</p>
+<p><b>Knights.</b> The 4 Knights are extra cards: Wands (fire) at the spring equinox, Cups (water) at the summer solstice, Swords (air) at the autumn equinox, Pentacles (earth) at the winter solstice.</p>
+<p><b>Year card and constellation.</b> Each year has a Major card (22 in turn, year 1 is The Fool) and one of the 88 constellations (year 1 is Ursa Major). Both start over together every 88 years.</p>
+<p><b>Card of the day.</b> A draw fixed by the date, so everyone sees the same card. It can be any of the 78, upright or reversed.</p>
+<p><b>Numbers and syncs.</b> Date, day and time numbers add up digits until 22 or less, then show that Major card (22 is The Fool). Golden marks Fibonacci day counts, Spiral every 7th day since the start, and Echo the day 28 days ahead.</p></section>
+<p class="dim">Calculated on your device. The daily card is the same for everyone on the same date. Hebrew days begin at sunset the evening before.</p>
+</main>
+<script>
+const MAJ=["The Fool","The Magician","The High Priestess","The Empress","The Emperor","The Hierophant","The Lovers","The Chariot","Strength","The Hermit","Wheel of Fortune","Justice","The Hanged Man","Death","Temperance","The Devil","The Tower","The Star","The Moon","The Sun","Judgement","The World"];
+const ROM=["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const SUITS=["Wands","Cups","Swords","Pentacles"],RANKS=["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
+const WEEKR=RANKS.filter(r=>r!=="Knight");
+const M=s=>s.split("|").map(x=>x.split("/"));
+const MAJM=M("new beginnings/recklessness|skill and willpower/manipulation|intuition/hidden feelings|abundance and care/smothering|structure and authority/rigidity|tradition and learning/rebellion|union and choice/disharmony|drive and victory/loss of direction|courage and patience/self-doubt|reflection/isolation|cycles and luck/resistance to change|fairness and truth/bias|surrender and new view/stalling|endings and renewal/clinging on|balance/excess|attachment/breaking free|sudden change/avoiding the fall|hope/discouragement|dreams and illusion/confusion lifting|joy and success/dimmed optimism|awakening/self-judgement|completion/loose ends");
+const MINM=[M("spark of inspiration/delay|planning ahead/fear of the unknown|expansion/setbacks|celebration and home/tension at home|competition/avoiding conflict|recognition/self-doubt|standing your ground/overwhelm|swift movement/haste or delay|resilience/fatigue|heavy load/letting go|curious discovery/lost focus|bold adventure/impulsiveness|confidence/jealousy|leadership and vision/impatience"),
+M("new feeling/blocked emotion|partnership/imbalance|friendship/gossip|apathy/fresh interest|grief/acceptance|nostalgia/stuck in the past|many options/clarity|walking away/fear of leaving|contentment/smugness|emotional harmony/family friction|creative message/moodiness|romance and offers/unrealistic ideals|compassion/over-giving|emotional wisdom/volatility"),
+M("clarity/muddled thinking|hard choice/indecision|heartbreak/healing|rest/restlessness|hollow victory/reconciliation|moving on/unfinished business|strategy/coming clean|feeling trapped/release|worry/relief|rock bottom/recovery|sharp curiosity/careless words|charging ahead/recklessness|clear perception/coldness|reason and truth/misuse of power"),
+M("new opportunity/missed chance|juggling/overload|teamwork/poor cooperation|holding tight/releasing control|hardship/recovery|generosity/strings attached|patience and harvest/impatience|craft and practice/sloppiness|self-reliance/overwork|legacy and security/money disputes|study and ambition/procrastination|steady effort/stagnation|practical care/self-neglect|prosperity/greed")];
+const DECK=MAJ.map((n,i)=>({n,u:MAJM[i][0],r:MAJM[i][1],num:ROM[i]}));
+SUITS.forEach((s,a)=>RANKS.forEach((k,i)=>DECK.push({n:k+" of "+s,u:MINM[a][i][0],r:MINM[a][i][1]})));
+const CONS="Ursa Major,Ursa Minor,Draco,Cepheus,Bootes,Corona Borealis,Camelopardalis,Lynx,Leo Minor,Canes Venatici,Coma Berenices,Virgo,Libra,Serpens,Ophiuchus,Scorpius,Sagittarius,Corona Australis,Aquila,Sagitta,Delphinus,Equuleus,Pegasus,Andromeda,Triangulum,Aries,Taurus,Gemini,Cancer,Leo,Hydra,Antlia,Sextans,Crater,Corvus,Centaurus,Lupus,Ara,Telescopium,Indus,Pavo,Apus,Triangulum Australe,Norma,Circinus,Musca,Crux,Carina,Vela,Puppis,Pyxis,Canis Major,Canis Minor,Monoceros,Orion,Lepus,Columba,Caelum,Pictor,Dorado,Mensa,Volans,Chamaeleon,Octans,Hydrus,Phoenix,Grus,Tucana,Eridanus,Fornax,Horologium,Reticulum,Sculptor,Cetus,Pisces,Aquarius,Capricornus,Microscopium,Piscis Austrinus,Scutum,Hercules,Lyra,Cygnus,Vulpecula,Lacerta,Cassiopeia,Perseus,Auriga".split(",");
+const DAY=864e5,pad=n=>String(n).padStart(2,"0"),U=(y,m,d)=>Date.UTC(y,m-1,d,12);
+const sin=x=>Math.sin(x*Math.PI/180),cos=x=>Math.cos(x*Math.PI/180);
+const fmt=(t,o)=>new Intl.DateTimeFormat("en-GB",Object.assign({day:"numeric",month:"short",year:"numeric",timeZone:"UTC"},o)).format(t);
+const jdDate=j=>(j-2440587.5)*DAY-69000;
+function localDay(t){const d=new Date(t);return U(d.getFullYear(),d.getMonth()+1,d.getDate())}
+const TERMS=[[485,324.96,1934.136],[203,337.23,32964.467],[199,342.08,20.186],[182,27.85,445267.112],[156,73.14,45036.886],[136,171.52,22518.443],[77,222.54,65928.934],[74,296.72,3034.906],[70,243.58,9037.513],[58,119.81,33718.147],[52,297.17,150.678],[50,21.02,2281.226],[45,247.54,29929.562],[44,325.15,31555.956],[29,60.93,4443.417],[18,155.12,67555.328],[17,288.79,4562.452],[16,198.04,62894.029],[14,199.76,31436.921],[12,95.39,14577.848],[12,287.11,31931.756],[12,320.81,34777.259],[9,227.73,1222.114],[8,15.45,16859.074]];
+const SEAS=[[2451623.80984,365242.37404,.05169,-.00411,-.00057],[2451716.56767,365241.62603,.00325,.00888,-.0003],[2451810.21715,365242.01767,-.11575,.00337,.00078],[2451900.05952,365242.74049,-.06223,-.00823,.00032]];
+function season(y,i){const Y=(y-2000)/1000,j=SEAS[i].reduce((s,c,p)=>s+c*Y**p,0),T=(j-2451545)/36525,W=35999.373*T-2.47;const S=TERMS.reduce((s,[a,b,c])=>s+a*cos(b+c*T),0);return localDay(jdDate(j+1e-5*S/(1+.0334*cos(W)+.0007*cos(2*W))))}
+function fullMoon(k){const T=k/1236.85,E=1-.002516*T,Ms=2.5534+29.1053567*k,Mm=201.5643+385.81693528*k,F=160.7108+390.67050284*k;return localDay(jdDate(2451550.09766+29.530588861*k-.40614*sin(Mm)+.17302*E*sin(Ms)+.01614*sin(2*Mm)+.01043*sin(2*F)+.00734*E*sin(Mm-Ms)-.00515*E*sin(Mm+Ms)+.00209*E*E*sin(2*Ms)))}
+function fullMoons(t){const out=[];let k=Math.floor((t/DAY+2440587.5-2451550.1)/29.530588861)-1.5;while(out.length<3){const f=fullMoon(k);if(f>=t)out.push(f);k++}return out}
+function moon(t){const T=(t/DAY+2440587.5-2451545)/36525,D=297.8501921+445267.1114034*T,Ms=357.5291092+35999.0502909*T,Mm=134.9633964+477198.8675055*T;
+const i=180-D-6.289*sin(Mm)+2.1*sin(Ms)-1.274*sin(2*D-Mm)-.658*sin(2*D)-.214*sin(2*Mm)-.11*sin(D),k=(1+cos(i))/2,a=((D%360)+360)%360;
+const n=Math.round(a/45)%8;return{lit:Math.round(k*100),name:["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"][n],icon:"🌑🌒🌓🌔🌕🌖🌗🌘".match(/./gu)[n]}}
+function julian(t){const c=Math.floor(t/DAY+2440588)+32082,d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);return U(d-4800+Math.floor(m/10),m+3-12*Math.floor(m/10),e-Math.floor((153*m+2)/5)+1)}
+function ethiopian(t){const x=Math.floor(t/DAY+2440588)-1724221,r=x%1461,n=r%365+365*Math.floor(r/1460),y=4*Math.floor(x/1461)+Math.floor(r/365)-Math.floor(r/1460)+1;return`${n%30+1} ${"Meskerem,Tikimt,Hidar,Tahsas,Tir,Yekatit,Megabit,Miyazya,Ginbot,Sene,Hamle,Nehase,Pagume".split(",")[Math.floor(n/30)]} ${y}`}
+function parts(cal,t,month){try{const o={};new Intl.DateTimeFormat("en-u-ca-"+cal,{day:"numeric",month,year:"numeric",timeZone:"UTC"}).formatToParts(t).forEach(p=>o[p.type]=p.value);return o}catch(e){return{}}}
+function hebrew(t){const p=parts("hebrew",t,"long"),m=p.month,d=+p.day;const fixed={"Tishri 1":"Rosh Hashanah","Tishri 2":"Rosh Hashanah","Tishri 10":"Yom Kippur","Tishri 15":"Sukkot","Tishri 22":"Shmini Atzeret","Shevat 15":"Tu BiShvat","Adar 14":"Purim","Adar II 14":"Purim","Nisan 15":"Passover","Iyar 18":"Lag BaOmer","Sivan 6":"Shavuot","Av 9":"Tisha B'Av","Av 15":"Tu B'Av"};
+let f=fixed[m+" "+d]||"";for(let i=0;i<8;i++){const q=parts("hebrew",t-i*DAY,"long");if(q.month==="Kislev"&&+q.day===25)f="Hanukkah, day "+(i+1)}
+if(!f&&(d===30||(d===1&&m!=="Tishri")))f="Rosh Chodesh";return m?`${d} ${m} ${p.year}`+(f?" · "+f:""):"not supported on this device"}
+function chinese(t){const p=parts("chinese",t,"numeric");if(!p.month)return"not supported on this device";const y=+(p.relatedYear||p.year);const a="Rat,Ox,Tiger,Rabbit,Dragon,Snake,Horse,Goat,Monkey,Rooster,Dog,Pig".split(",")[((y-4)%12+12)%12];return`Day ${p.day}, month ${parseInt(p.month)}${/\D/.test(p.month)?" (leap)":""} · ${a} year`}
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(list,seed){const c=[...list],r=rng(seed);for(let m=c.length-1;m>0;m--){const i=Math.floor(r()*(m+1));[c[m],c[i]]=[c[i],c[m]]}return c}
+const GODS="Ra,Isis,Osiris,Horus,Anubis,Sekhmet,Hathor,Thoth,Ptah,Bastet,Sobek,Nephthys,Geb,Nut,Set,Amun,Mut,Khonsu,Maat,Hapi,Khepri,Neith,Shu,Tefnut,Khnum,Seshat,Wadjet,Nekhbet,Heket,Min".split(",");
+const FEASTS="Glory,Light,Renewal,Victory,Judgment,Flame,Dance,Wisdom,Craft,Joy,Flood,Veil,Bounty,Embrace,Storm,Power,Grace,Moon,Balance,Flow,Dawn,Weave,Breath,Dew,Clay,Scroll,Eye,Wings,Birth,Harvest".split(",").map((w,i)=>GODS[i]+"'s "+w);
+function egypt(t){const n=Math.round((t-U(2025,7,24))/DAY),y=Math.floor(n/365),d=((n%365)+365)%365,m=Math.floor(d/30),day=d%30+1;
+const name="Thoth,Paopi,Hathor,Koiak,Tybi,Mechir,Phamenoth,Pharmuthi,Pachon,Payni,Epip,Mesore,Extra days".split(",")[m];
+const god=m===12?["Osiris","Horus","Set","Isis","Nephthys"][day-1]:shuffle(GODS,y*13+m)[day-1];const feast=m===12?"Birthday of "+god:shuffle(FEASTS,y*13+m+99)[day-1];
+return{date:`${day} ${name}`+(m<12?` (month ${m+1})`:""),god,feast,n}}
+const OMENS=["The falcon soars, guarding cosmic gates.","Serpent coils whisper secrets in shadows.","Ra’s light blesses the bold wanderer.","Nile’s waves carry dreams to new shores.","Stars align, singing fates of the brave.","Anubis guards the path to hidden truths.","Ankh sparks life’s eternal renewal.","Ibis takes flight, dawn’s wisdom rises.","Scarab rolls the sun’s eternal path.","Lotus blooms, moon’s secrets unfold.","Temple flames dance with cosmic intent.","Bastet’s eyes gleam with starry insight.","Thoth’s scroll pens the spiral’s fate."];
+function zodiac(m,d){const cut=[20,19,21,20,21,21,23,23,23,23,22,22];const i=(d>=cut[m-1]?m:m+11)%12;return["♑ Capricorn (Saturn, earth)","♒ Aquarius (Uranus, air)","♓ Pisces (Neptune, water)","♈ Aries (Mars, fire)","♉ Taurus (Venus, earth)","♊ Gemini (Mercury, air)","♋ Cancer (Moon, water)","♌ Leo (Sun, fire)","♍ Virgo (Mercury, earth)","♎ Libra (Venus, air)","♏ Scorpio (Pluto, water)","♐ Sagittarius (Jupiter, fire)"][i]}
+const KN=[["spring equinox","Wands","fire",0],["summer solstice","Cups","water",1],["autumn equinox","Swords","air",2],["winter solstice","Pentacles","earth",3]];
+function knights(t){const y=new Date(t).getUTCFullYear();return[y,y+1].flatMap(yy=>KN.map(([s,su,el,i])=>({t:season(yy,i),s,c:"Knight of "+su,el}))).filter(k=>k.t>=t).sort((a,b)=>a.t-b.t)}
+const SHOWERS=[[1,3,"Quadrantid"],[4,22,"Lyrid"],[5,6,"Eta Aquariid"],[7,30,"Delta Aquariid"],[8,12,"Perseid"],[10,21,"Orionid"],[11,17,"Leonid"],[12,14,"Geminid"],[12,22,"Ursid"]];
+const ECL="2027-02-06 Annular solar eclipse|2027-02-20 Penumbral lunar eclipse|2027-07-18 Penumbral lunar eclipse|2027-08-02 Total solar eclipse|2027-08-17 Penumbral lunar eclipse|2028-01-12 Partial lunar eclipse|2028-01-26 Annular solar eclipse|2028-07-06 Partial lunar eclipse|2028-07-22 Total solar eclipse|2028-12-31 Total lunar eclipse";
+function events(t){const y=new Date(t).getUTCFullYear(),e=[];[y,y+1].forEach(yy=>SHOWERS.forEach(([m,d,n])=>e.push([U(yy,m,d),n+" meteor peak (about)"])));ECL.split("|").forEach(x=>{const[a,b,c]=x.slice(0,10).split("-");e.push([U(+a,+b,+c),x.slice(11)])});fullMoons(t).forEach(f=>e.push([f,"Full moon"]));knights(t).slice(0,2).forEach(k=>e.push([k.t,k.s[0].toUpperCase()+k.s.slice(1)]));return e.filter(x=>x[0]>=t).sort((a,b)=>a[0]-b[0]).slice(0,5)}
+function fool(t){const d=new Date(t),y=d.getUTCFullYear(),sy=d.getUTCMonth()>=3?y:y-1,cycle=Math.round((t-U(sy,4,1))/DAY)+1,len=Math.round((U(sy+1,4,1)-U(sy,4,1))/DAY),year=sy-2024,total=Math.round((t-U(2025,4,1))/DAY)+1;
+const o={cycle,len,year,total,extra:cycle>364};if(!o.extra){o.mi=Math.floor((cycle-1)/28);o.md=(cycle-1)%28+1;o.wk=Math.floor((cycle-1)/7)+1;o.wd=(cycle-1)%7+1;o.suit=Math.floor((o.wk-1)/13);o.card=WEEKR[(o.wk-1)%13]+" of "+SUITS[o.suit]}return o}
+function daily(t){const r=rng(Math.round(t/DAY));r();return{c:DECK[Math.floor(r()*78)],rev:r()<.5}}
+const reduce=n=>{while(n>22)n=String(n).split("").reduce((s,c)=>s+ +c,0);return n%22};
+const major=i=>`${MAJ[i]} (${ROM[i]})`;
+const row=a=>"<dl>"+a.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")+"</dl>",sec=(h,b)=>`<section><h2>${h}</h2>${b}</section>`;
+const DEEP=[
+"The leap before the plan. The Fool is number 0: outside the count, open to anything. Start, but look where you step.",
+"You have the tools on the table. Focus your will and act; watch that skill does not turn into trickery.",
+"Quiet knowing. Wait, listen and read between the lines before you speak or decide.",
+"Growth through care. Feed what you want to see bloom, without smothering it.",
+"Order and boundaries. Build the frame that protects the work, and keep it able to bend.",
+"Handed-down wisdom: teachers, rituals, shared values. Ask which rules still serve you.",
+"A choice made from the heart. It is about alignment as much as romance.",
+"Two forces pulling, one driver. Progress comes from steering both, not from speed alone.",
+"Soft power. Calm patience tames what force would only provoke.",
+"Step back with a lantern. Time alone shows what noise hides.",
+"The turn of the wheel. Some things rise and fall on their own timing; move with it.",
+"Cause and effect. Be honest, weigh both sides and own your part.",
+"A pause that changes the view. Letting go of control opens another angle.",
+"Rarely literal: a chapter closes so another can open. Clear out what is finished.",
+"Mixing fire and water in the right measure. Moderation and timing heal.",
+"Habits and cravings that bind. The chains are looser than they look.",
+"A shaky structure falls. Unsettling, but it frees the ground for something true.",
+"Calm after the storm. Trust, healing and a direction to follow.",
+"Half light. Dreams and fears mix, so check before believing.",
+"Clarity and warmth. Things are what they seem, and that is good.",
+"A call to rise. Review the past honestly, forgive and answer.",
+"The circle closes. Celebrate, then pack for the next round."];
+const SUITD={Wands:["fire","energy, ambition and creativity"],Cups:["water","feelings, love and relationships"],Swords:["air","thought, truth and conflict"],Pentacles:["earth","body, work, money and home"]};
+const RANKD={Ace:"a seed: pure potential",Two:"a pair: choice and balance",Three:"first results and teamwork",Four:"a stable pause",Five:"friction and challenge",Six:"recovery and flow",Seven:"a test of belief",Eight:"movement and skill",Nine:"nearly complete",Ten:"the full weight of the suit",Page:"a student or a message",Knight:"action and pursuit",Queen:"mastery turned inward",King:"mastery shown outward"};
+function deep(n){const i=MAJ.indexOf(n);if(i>=0)return DEEP[i];const[r,s]=n.split(" of "),c=DECK.find(x=>x.n===n),[el,th]=SUITD[s];return`${s} belong to ${el}: ${th}. The ${r} is ${RANKD[r]}. Upright it speaks of ${c.u}; reversed, of ${c.r}.`}
+const card=(label,n,rev)=>{const c=DECK.find(x=>x.n===n);return`<h2>${label}</h2><div class="big">${n}${rev?" (reversed)":""}</div><p><b>${rev?c.r:c.u}</b></p><p>${deep(n)}</p>${rev?`<p class="dim">Reversed: the card's energy is blocked, delayed or turned inward.</p>`:""}`};
+const SIGNS=[["♑","Capricorn","earth","Saturn","patient, disciplined and ambitious; builds step by step"],["♒","Aquarius","air","Uranus","independent and inventive; thinks of the group"],["♓","Pisces","water","Neptune","sensitive, imaginative and compassionate"],["♈","Aries","fire","Mars","bold, direct and quick to start"],["♉","Taurus","earth","Venus","steady, sensual and loyal"],["♊","Gemini","air","Mercury","curious, talkative and adaptable"],["♋","Cancer","water","Moon","caring, protective and tied to home and memory"],["♌","Leo","fire","Sun","warm, proud and expressive"],["♍","Virgo","earth","Mercury","precise, practical and helpful"],["♎","Libra","air","Venus","fair, social and seeking harmony"],["♏","Scorpio","water","Pluto","intense, private and transforming"],["♐","Sagittarius","fire","Jupiter","free, hopeful and seeking meaning"]];
+const AXES=["Work and duty against home and feeling: build the mountain, but keep a warm house at its foot.","The group against the self: share your ideas and still let your own light show.","Dream against detail: let imagination lead and method finish.","Me against us: act boldly while leaving room for the other.","Holding against letting go: enjoy what is solid and allow it to change.","Facts against meaning: gather details, then look for the larger story."];
+const ELEM={earth:"Earth is the body and matter: patience, work and what lasts.",water:"Water is feeling: intuition, care and connection.",fire:"Fire is spirit: drive, courage and inspiration.",air:"Air is mind: ideas, words and exchange."};
+function signAt(t){const d=new Date(t),m=d.getUTCMonth()+1,cut=[20,19,21,20,21,21,23,23,23,23,22,22];return(d.getUTCDate()>=cut[m-1]?m:m+11)%12}
+function astro(t){const i=signAt(t),a=SIGNS[i],b=SIGNS[(i+6)%12],one=(h,x)=>`<p><b>${h}: ${x[0]} ${x[1]}</b><br><span class="dim">${x[2]} · ${x[3]}</span><br>${x[4][0].toUpperCase()+x[4].slice(1)}. ${ELEM[x[2]]}</p>`;return sec("Zodiac and elements",one("Now",a)+one("Opposite",b)+`<p>${AXES[i%6]}</p>`)}
+function usTime(now){return new Date(now-6*36e5).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Brussels"})}
+function hud(t,now){const f=fool(t),c=daily(t),e=egypt(t),m=moon(t),d=new Date(t),i=signAt(t),a=SIGNS[i],b=SIGNS[(i+6)%12],k=knights(t)[0],r=(x,y)=>`<p><span>${x}</span><span>${y}</span></p>`;
+return`<div class="t">▓▒░ FOOL'S TAROT ░▒▓</div><div class="t">${fmt(t,{weekday:"short"})}</div><pre>${f.extra?"[ 0 · FOOL'S DAY ]":`[ DAY ${f.md} · ${MAJ[f.mi+1].toUpperCase()} (${ROM[f.mi+1]}) ]`}</pre>
+<h3>&gt; FOOL</h3>${r("year",`${f.year} · ${MAJ[(f.year-1)%22]} · ${CONS[(f.year-1)%88]}`)}${r("day",`${f.cycle}/${f.len} · total ${f.total}`)}${r("week",f.extra?"none":`${f.wk} · ${f.card}`)}
+<h3>&gt; DRAW</h3>${r("card",c.c.n+(c.rev?" ⟲":""))}${r("means",c.rev?c.c.r:c.c.u)}${r("knight",`${k.c.slice(10)} · ${k.t===t?"TODAY":fmt(k.t,{year:undefined})}`)}
+<h3>&gt; SKY</h3>${r("sign",`${a[0]} ${a[1]} · ${a[2]}`)}${r("opposite",`${b[0]} ${b[1]} · ${b[2]}`)}${r("moon",`${m.name} ${m.lit}%`)}${r("full",fmt(fullMoons(t)[0]))}
+<h3>&gt; TIME</h3>${r("greg",fmt(t))}${r("julian",fmt(julian(t)))}${r("ethiop",ethiopian(t))}${r("hebrew",hebrew(t).split(" · ")[0])}${r("chinese",chinese(t))}${r("egypt",e.date.split(" (")[0]+" · "+e.god)}
+${now?r("clock",`BE ${now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Brussels"})} · US ${usTime(now)}`):""}`}
+function view(t,now){const d=new Date(t),y=d.getUTCFullYear(),mo=d.getUTCMonth()+1,dd=d.getUTCDate(),f=fool(t),c=daily(t),e=egypt(t),m=moon(t),kn=knights(t),today=kn[0].t===t?kn[0]:null,next=today?kn[1]:kn[0],short=x=>fmt(x,{year:undefined});
+const at=n=>U(2025,4,1)+(n-1)*DAY,fib=[1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765,10946,17711,28657,46368,75025],nf=fib.find(x=>x>=f.total),sp=Math.ceil(f.total/7)*7;
+const wheel=Array.from({length:13},(_,i)=>`<i><b style="width:${Math.max(0,Math.min(1,(f.cycle-i*28)/28))*100}%"></b></i>`).join("");
+const doy=Math.round((t-U(y,1,1))/DAY)+1,diy=Math.round((U(y+1,1,1)-U(y,1,1))/DAY),j=julian(t);
+return `<section class="hero"><div class="dim">${fmt(t,{weekday:"long",month:"long"})}</div>`+
+(f.extra?`<div class="big">Fool's Day (0)</div><div>Outside the months and weeks</div>`:`<div class="big">Day ${f.md} of ${MAJ[f.mi+1]}</div><div>Month ${f.mi+1} of 13 (card ${ROM[f.mi+1]}) · week ${f.wk}, day ${f.wd}</div>`)+
+`<div class="wheel">${wheel}</div><div class="dim">Year ${f.year} · ${major((f.year-1)%22)} · ${CONS[(f.year-1)%88]}<br>Day ${f.cycle} of ${f.len} · day ${f.total} since the start</div></section>`+
+(today?sec("Solstice card today",`<div class="big">${today.c}</div>Adds ${today.el} to the ${today.s}.`):"")+
+`<section>${card("Card of the day",c.c.n,c.rev)}</section><section>${card("Card of the week",f.extra?"The Fool":f.card)}</section>`+
+(f.extra?"":`<section>${card("Card of the month",MAJ[f.mi+1])}</section>`)+astro(t)+
+sec("Numbers and syncs",row([["Next knight",`${next.c}<br><span class="dim">${next.s}, ${fmt(next.t)} (${Math.round((next.t-t)/DAY)} days)</span>`],["Date number",major(reduce(mo+dd+y))],["Day number",major(reduce(f.total))],...(now?[["Time number",major(reduce(now.getHours()+now.getMinutes()))]]:[]),["Golden",nf===f.total?"Golden Echo today":`${fmt(at(nf))} (day ${nf})`],["Spiral",sp===f.total?"Spiral Seed today":`${short(at(sp))} (day ${sp})`],["Echo",`${short(at(f.total+28))} (day ${f.total+28})`]]))+
+sec("Sky",row([["Moon",`${m.icon} ${m.name}, ${m.lit}% lit`],["Full moon",fmt(fullMoons(t)[0])],...events(t).map(([x,n])=>[short(x),n])])+`<p class="dim">${OMENS[((e.n%13)+13)%13]}</p>`)+
+sec("Other calendars",row([["Gregorian",`${fmt(t)}<br><span class="dim">day ${doy}, ${diy-doy} left</span>`],["Julian",fmt(j)],["Ethiopian",ethiopian(t)],["Hebrew",hebrew(t)],["Chinese",chinese(t)],["Egyptian",e.date],["Festival",e.feast],["Deity",e.god]]))}
+if(typeof document!=="undefined"){const $=i=>document.getElementById(i),iso=t=>new Date(t).toISOString().slice(0,10);let chosen=null;
+const draw=()=>{const now=new Date(),td=localDay(now),t=chosen??td;$("pick").value=iso(t);$("hud").innerHTML=hud(t,chosen===null?now:null);$("out").innerHTML=view(t,chosen===null?now:null);
+const h=z=>now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:z});$("clock").textContent=`Belgium ${h("Europe/Brussels")} · UTC ${h("UTC")} · US ${usTime(now)}`};
+const go=t=>{const x=Math.max(U(2025,4,1),Math.min(U(2200,12,31),t));chosen=x===localDay(new Date())?null:x;draw()};
+$("prev").onclick=()=>go((chosen??localDay(new Date()))-DAY);$("next").onclick=()=>go((chosen??localDay(new Date()))+DAY);$("today").onclick=()=>{chosen=null;draw()};
+$("pick").onchange=e=>{const a=e.target.value.split("-").map(Number);if(a[0]>=2025)go(U(...a))};draw();setInterval(draw,30000);document.addEventListener("visibilitychange",draw)}
+</script>
+<script>
+(()=>{const c=document.getElementById("rain"),x=c.getContext("2d"),G="ｱｲｳｴｵｶｷｸｹｺｻｼｽ0123456789♈♉♊♋♌♍♎♏♐♑♒♓",S=14;let y=[],w=0;
+function step(){if(c.clientWidth!==w||c.height!==c.clientHeight){w=c.width=c.clientWidth;c.height=c.clientHeight;y=Array.from({length:Math.ceil(w/S)},()=>Math.random()*c.height/S|0)}
+x.fillStyle="rgba(1,10,3,.14)";x.fillRect(0,0,c.width,c.height);x.font=S+"px monospace";x.fillStyle="#2bff6a";y.forEach((v,i)=>{x.fillText(G[Math.random()*G.length|0]+"\uFE0E",i*S,v*S);y[i]=v*S>c.height&&Math.random()>.96?0:v+1})}
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)for(let i=0;i<60;i++)step();else setInterval(()=>{if(!document.hidden)step()},80)})();
+</script>
+</body>
+</html>
